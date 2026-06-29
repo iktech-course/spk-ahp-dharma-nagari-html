@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Login</title>
+    <title>SPK AHP Dharma Nagari - Login</title>
 
     <!-- Custom fonts for this template-->
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -22,60 +22,49 @@
 
 </head>
 
-<body class="bg-gradient-primary">
+<body class="bg-gradient-primary d-flex flex-column" style="height: 100vh; overflow: hidden;">
 
-    <div class="container">
+    <div class="container flex-grow-1 d-flex align-items-center justify-content-center">
 
         <!-- Outer Row -->
-        <div class="row justify-content-center">
+        <div class="row justify-content-center w-100">
 
             <div class="col-xl-10 col-lg-12 col-md-9">
 
-                <div class="card o-hidden border-0 shadow-lg my-5">
+                <div class="card o-hidden border-0 shadow-lg m-0">
                     <div class="card-body p-0">
                         <!-- Nested Row within Card Body -->
                         <div class="row">
-                            <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
-                            <div class="col-lg-6">
-                                <div class="p-5">
+                            <!-- Side Kiri: Gambar/Ilustrasi (Kantor Perbankan) -->
+                            <div class="col-lg-6 d-none d-lg-block bg-login-image" style="background-image: url('img/login_bg.png'); background-position: center; background-size: cover;"></div>
+                            
+                            <!-- Side Kanan: Form Login -->
+                            <div class="col-lg-6 d-flex align-items-center">
+                                <div class="p-5 w-100">
                                     <div class="text-center">
-                                        <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
+                                        <h1 class="h4 text-gray-900 mb-2 font-weight-bold">SPK Dharma Nagari</h1>
+                                        <p class="text-gray-600 mb-4">Silakan masuk ke akun Anda</p>
                                     </div>
-                                    <form class="user">
+                                    <form class="user" action="index.html" method="get">
                                         <div class="form-group">
                                             <input type="email" class="form-control form-control-user"
                                                 id="exampleInputEmail" aria-describedby="emailHelp"
-                                                placeholder="Enter Email Address...">
+                                                placeholder="Alamat Email" required>
                                         </div>
                                         <div class="form-group">
                                             <input type="password" class="form-control form-control-user"
-                                                id="exampleInputPassword" placeholder="Password">
+                                                id="exampleInputPassword" placeholder="Password" required>
                                         </div>
                                         <div class="form-group">
                                             <div class="custom-control custom-checkbox small">
                                                 <input type="checkbox" class="custom-control-input" id="customCheck">
-                                                <label class="custom-control-label" for="customCheck">Remember
-                                                    Me</label>
+                                                <label class="custom-control-label" for="customCheck">Ingat Saya</label>
                                             </div>
                                         </div>
-                                        <a href="index.html" class="btn btn-primary btn-user btn-block">
+                                        <button type="submit" class="btn btn-primary btn-user btn-block shadow-sm">
                                             Login
-                                        </a>
-                                        <hr>
-                                        <a href="index.html" class="btn btn-google btn-user btn-block">
-                                            <i class="fab fa-google fa-fw"></i> Login with Google
-                                        </a>
-                                        <a href="index.html" class="btn btn-facebook btn-user btn-block">
-                                            <i class="fab fa-facebook-f fa-fw"></i> Login with Facebook
-                                        </a>
+                                        </button>
                                     </form>
-                                    <hr>
-                                    <div class="text-center">
-                                        <a class="small" href="forgot-password.html">Forgot Password?</a>
-                                    </div>
-                                    <div class="text-center">
-                                        <a class="small" href="register.html">Create an Account!</a>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -87,6 +76,13 @@
         </div>
 
     </div>
+
+    <!-- Footer dengan background putih -->
+    <footer class="bg-white text-center py-2 shadow-sm text-gray-600 small mt-auto border-top">
+        <div class="container my-auto">
+            <span>Copyright &copy; SPK Dharma Nagari 2026</span>
+        </div>
+    </footer>
 
     <!-- Bootstrap core JavaScript-->
     <script src="vendor/jquery/jquery.min.js"></script>

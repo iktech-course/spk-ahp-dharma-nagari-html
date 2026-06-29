@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+
+        <title>SPK AHP Dharma Nagari - Input User</title>
+
+        <link
+            href="vendor/fontawesome-free/css/all.min.css"
+            rel="stylesheet"
+            type="text/css"
+        />
+        <link
+            href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+            rel="stylesheet"
+        />
+
+        <link href="css/sb-admin-2.min.css" rel="stylesheet" />
+    </head>
+
+    <body id="page-top">
+        <div id="wrapper">
+            <ul
+                class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion"
+                id="accordionSidebar"
+            >
+                <a
+                    class="sidebar-brand d-flex align-items-center justify-content-center"
+                    href="index.html"
+                >
+                    <div class="sidebar-brand-icon rotate-n-15">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div class="sidebar-brand-text mx-3">SPK AHP</div>
+                </a>
+
+                <hr class="sidebar-divider my-0" />
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="fas fa-fw fa-tachometer-alt"></i>
+                        <span>Beranda</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider" />
+
+                <div class="sidebar-heading">Menu Utama</div>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="kriteria.html">
+                        <i class="fas fa-fw fa-list-ul"></i>
+                        <span>Kriteria</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="alternatif.html">
+                        <i class="fas fa-fw fa-users"></i>
+                        <span>Alternatif</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="penilaian.html">
+                        <i class="fas fa-fw fa-edit"></i>
+                        <span>Penilaian</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="perhitungan.html">
+                        <i class="fas fa-fw fa-calculator"></i>
+                        <span>Perhitungan Hasil Akhir</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider" />
+
+                <div class="sidebar-heading">Manajemen</div>
+
+                <li class="nav-item active">
+                    <a class="nav-link" href="user.html">
+                        <i class="fas fa-fw fa-user-cog"></i>
+                        <span>User</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="jabatan.html">
+                        <i class="fas fa-fw fa-briefcase"></i>
+                        <span>Jabatan</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider d-none d-md-block" />
+
+                <div class="text-center d-none d-md-inline">
+                    <button
+                        class="rounded-circle border-0"
+                        id="sidebarToggle"
+                    ></button>
+                </div>
+            </ul>
+            <div id="content-wrapper" class="d-flex flex-column">
+                <div id="content">
+                    <nav
+                        class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow"
+                    >
+                        <button
+                            id="sidebarToggleTop"
+                            class="btn btn-link d-md-none rounded-circle mr-3"
+                        >
+                            <i class="fa fa-bars"></i>
+                        </button>
+
+                        <ul class="navbar-nav ml-auto">
+                            <li class="nav-item dropdown no-arrow">
+                                <a
+                                    class="nav-link dropdown-toggle d-flex align-items-center"
+                                    href="#"
+                                    id="userDropdown"
+                                    role="button"
+                                    data-toggle="dropdown"
+                                    aria-haspopup="true"
+                                    aria-expanded="false"
+                                >
+                                    <div
+                                        class="mr-2 d-none d-lg-flex flex-column text-right"
+                                    >
+                                        <span
+                                            class="text-gray-600 small font-weight-bold"
+                                            >Douglas McGee</span
+                                        >
+                                        <span
+                                            class="text-gray-500 rounded"
+                                            style="
+                                                font-size: 0.75rem;
+                                                margin-top: -2px;
+                                            "
+                                            >Administrator</span
+                                        >
+                                    </div>
+
+                                    <img
+                                        class="img-profile rounded-circle"
+                                        src="img/undraw_profile.svg"
+                                    />
+                                </a>
+                                <div
+                                    class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                    aria-labelledby="userDropdown"
+                                >
+                                    <a class="dropdown-item" href="profile.html">
+                                        <i
+                                            class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"
+                                        ></i>
+                                        Profile
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a
+                                        class="dropdown-item"
+                                        href="#"
+                                        data-toggle="modal"
+                                        data-target="#logoutModal"
+                                    >
+                                        <i
+                                            class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"
+                                        ></i>
+                                        Logout
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </nav>
+                    <div class="container-fluid">
+                        <div
+                            class="d-sm-flex align-items-center justify-content-between mb-4"
+                        >
+                            <h1 class="h3 mb-0 text-gray-800" id="pageTitle">
+                                Input User
+                            </h1>
+                        </div>
+
+                        <!-- Card Form Input -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary" id="formTitle">
+                                    Tambah User
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <form id="userForm">
+                                    <div class="form-group">
+                                        <label for="namaLengkap" class="font-weight-bold">Nama Lengkap</label>
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            id="namaLengkap"
+                                            placeholder="Masukkan Nama Lengkap (contoh: Douglas McGee)"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="emailUser" class="font-weight-bold">Email</label>
+                                        <input
+                                            type="email"
+                                            class="form-control"
+                                            id="emailUser"
+                                            placeholder="Masukkan Alamat Email (contoh: douglas@example.com)"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="roleUser" class="font-weight-bold">Role</label>
+                                        <select class="form-control" id="roleUser" required>
+                                            <option value="">-- Pilih Role --</option>
+                                            <option value="Administrator">Administrator</option>
+                                            <option value="Operator">Operator</option>
+                                            <option value="Manager">Manager</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="passwordUser" class="font-weight-bold">Password</label>
+                                        <input
+                                            type="password"
+                                            class="form-control"
+                                            id="passwordUser"
+                                            placeholder="Masukkan Password"
+                                            required
+                                        />
+                                        <small class="form-text text-muted" id="passwordHelp"></small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="konfirmasiPasswordUser" class="font-weight-bold">Konfirmasi Password</label>
+                                        <input
+                                            type="password"
+                                            class="form-control"
+                                            id="konfirmasiPasswordUser"
+                                            placeholder="Masukkan Ulang Password"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="mt-4 d-flex justify-content-end">
+                                        <a href="user.html" class="btn btn-secondary mr-2 shadow-sm">
+                                            <i class="fas fa-arrow-left mr-1"></i> Kembali
+                                        </a>
+                                        <button type="submit" class="btn btn-primary shadow-sm">
+                                            <i class="fas fa-save mr-1"></i> Simpan
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; SPK Dharma Nagari 2026</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <!-- Logout Modal-->
+        <div
+            class="modal fade"
+            id="logoutModal"
+            tabindex="-1"
+            role="dialog"
+            aria-labelledby="exampleModalLabel"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">
+                            Ready to Leave?
+                        </h5>
+                        <button
+                            class="close"
+                            type="button"
+                            data-dismiss="modal"
+                            aria-label="Close"
+                        >
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        Select "Logout" below if you are ready to end your
+                        current session.
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            class="btn btn-secondary"
+                            type="button"
+                            data-dismiss="modal"
+                        >
+                            Cancel
+                        </button>
+                        <a class="btn btn-primary" href="login.html">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="vendor/jquery/jquery.min.js"></script>
+        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+        <script src="js/sb-admin-2.min.js"></script>
+
+        <!-- Dynamic form fill mock script -->
+        <script>
+            $(document).ready(function() {
+                // Mock data store matching user list
+                const mockData = {
+                    'U1': { nama: 'Douglas McGee', email: 'douglas@example.com', role: 'Administrator' },
+                    'U2': { nama: 'Irfan Kurniawan', email: 'irfan@example.com', role: 'Operator' },
+                    'U3': { nama: 'Rani Saputri', email: 'rani@example.com', role: 'Manager' }
+                };
+
+                // Parse query parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const id = urlParams.get('id');
+
+                if (id && mockData[id]) {
+                    // Update content for edit mode
+                    $('#formTitle').text('Edit User');
+                    $('#pageTitle').text('Edit User');
+                    $('#namaLengkap').val(mockData[id].nama);
+                    $('#emailUser').val(mockData[id].email);
+                    $('#roleUser').val(mockData[id].role);
+                    
+                    // In edit mode, passwords are optional unless being changed
+                    $('#passwordUser').removeAttr('required').attr('placeholder', 'Kosongkan jika tidak diubah');
+                    $('#konfirmasiPasswordUser').removeAttr('required').attr('placeholder', 'Kosongkan jika tidak diubah');
+                    $('#passwordHelp').text('Kosongkan jika Anda tidak ingin mengubah password.');
+                } else {
+                    // Update content for add mode
+                    $('#formTitle').text('Tambah User');
+                    $('#pageTitle').text('Tambah User');
+                    $('#passwordUser').attr('required', true).attr('placeholder', 'Masukkan Password');
+                    $('#konfirmasiPasswordUser').attr('required', true).attr('placeholder', 'Masukkan Ulang Password');
+                    $('#passwordHelp').text('Password wajib diisi untuk user baru.');
+                }
+
+                // Handle form submission validation & redirect
+                $('#userForm').on('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const password = $('#passwordUser').val();
+                    const confirmPassword = $('#konfirmasiPasswordUser').val();
+                    
+                    if (password !== confirmPassword) {
+                        alert('Konfirmasi password tidak cocok dengan password!');
+                        return;
+                    }
+                    
+                    alert('Data berhasil disimpan! (Kembali ke halaman User)');
+                    window.location.href = 'user.html';
+                });
+            });
+        </script>
+    </body>
+</html>
