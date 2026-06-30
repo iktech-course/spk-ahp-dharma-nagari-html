@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>Cetak Laporan Perhitungan AHP - Dharma Nagari</title>
+        
+        <!-- Custom styles for this template-->
+        <link href="css/sb-admin-2.min.css" rel="stylesheet" />
+        <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Inter:300,400,600,700" rel="stylesheet" />
+
+        <style>
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: #fff;
+                color: #000;
+            }
+            .kop-surat {
+                border-bottom: 3px double #000 !important;
+            }
+            .table-bordered th, .table-bordered td {
+                border: 1px solid #000 !important;
+                color: #000 !important;
+            }
+            .thead-dark-print th {
+                background-color: #f2f2f2 !important;
+                color: #000 !important;
+                border-bottom: 2px solid #000 !important;
+            }
+            .signature-block {
+                margin-top: 50px;
+                float: right;
+                width: 250px;
+                text-align: center;
+            }
+            .signature-space {
+                height: 80px;
+            }
+            @media print {
+                .btn-print-action {
+                    display: none !important;
+                }
+                body {
+                    margin: 0;
+                    padding: 10mm;
+                }
+                @page {
+                    size: A4;
+                    margin: 15mm;
+                }
+            }
+        </style>
+    </head>
+    <body class="p-4">
+        <!-- Floating print actions for previewing in browser -->
+        <div class="text-right mb-4 btn-print-action">
+            <button onclick="window.print()" class="btn btn-primary shadow-sm">
+                <i class="fas fa-print mr-1"></i> Cetak Laporan
+            </button>
+            <button onclick="window.close()" class="btn btn-secondary shadow-sm ml-2">
+                <i class="fas fa-times mr-1"></i> Tutup
+            </button>
+        </div>
+
+        <div class="container-fluid">
+            <!-- Kop Surat -->
+            <div class="kop-surat d-flex align-items-center mb-4 pb-3">
+                <div class="text-center w-100">
+                    <h3 class="font-weight-bold mb-0 text-dark" style="letter-spacing: 1px;">DHARMA NAGARI</h3>
+                    <h5 class="font-weight-bold mb-1 text-dark text-uppercase" style="font-size: 1.1rem;">Panitia Seleksi Penilaian Karyawan Terbaik</h5>
+                    <p class="small mb-0 text-dark">Jl. Dharma Nagari No. 12, DKI Jakarta | Telp: (021) 555-0199 | Email: contact@dharmanagari.com</p>
+                </div>
+            </div>
+
+            <!-- Document Title -->
+            <div class="text-center my-4">
+                <h5 class="font-weight-bold text-dark text-uppercase mb-1" style="text-decoration: underline;">Laporan Hasil Perhitungan AHP</h5>
+                <p class="small text-dark" id="printDate">Tanggal Perhitungan: -</p>
+            </div>
+
+            <!-- Table 1: Final Rankings -->
+            <div class="mb-4">
+                <h6 class="font-weight-bold text-dark mb-2"><i class="fas fa-trophy mr-1"></i> I. Hasil Perangkingan Akhir</h6>
+                <table class="table table-bordered text-center" id="tableRankingPrint">
+                    <thead class="thead-dark-print">
+                        <tr>
+                            <th style="width: 15%;">Peringkat</th>
+                            <th style="width: 50%;">Nama Karyawan</th>
+                            <th style="width: 35%;">Skor Akhir</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table 2: Detailed Scores -->
+            <div class="mb-4">
+                <h6 class="font-weight-bold text-dark mb-2"><i class="fas fa-list mr-1"></i> II. Rincian Nilai Alternatif</h6>
+                <table class="table table-bordered text-center" id="tableScoresPrint">
+                    <thead class="thead-dark-print">
+                        <tr>
+                            <th>Nama Karyawan</th>
+                            <th id="lblC1Print">C1</th>
+                            <th id="lblC2Print">C2</th>
+                            <th id="lblC3Print">C3</th>
+                            <th>Skor Akhir</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary / Conclusion -->
+            <div class="alert alert-light border border-dark p-3 text-dark mb-5" style="border-radius: 0;">
+                <h6 class="font-weight-bold mb-1">Kesimpulan Pelaporan:</h6>
+                <span id="textKesimpulanPrint">-</span>
+            </div>
+
+            <!-- Signature Block -->
+            <div class="signature-block text-dark">
+                <p class="mb-1" id="signatureCity">Jakarta, 30 Juni 2026</p>
+                <p class="font-weight-bold mb-0">Ketua Panitia Seleksi,</p>
+                <div class="signature-space"></div>
+                <p class="font-weight-bold mb-0" style="text-decoration: underline;">Manager HRD</p>
+                <p class="small text-secondary">NIP. 19920815 201803 1002</p>
+            </div>
+        </div>
+
+        <script src="vendor/jquery/jquery.min.js"></script>
+        <script>
+            $(document).ready(function() {
+                // Load data from localStorage
+                const localData = localStorage.getItem('ahp_hasil_akhir');
+                if (localData) {
+                    const data = JSON.parse(localData);
+                    
+                    // Format and set timestamp
+                    const dateObj = new Date(data.timestamp);
+                    const formattedDate = dateObj.toLocaleDateString('id-ID', {
+                        day: '2-digit',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }) + ' WIB';
+                    $('#printDate').text('Tanggal Perhitungan: ' + formattedDate);
+                    
+                    // Format city date signature
+                    const formattedSignatureDate = dateObj.toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                    $('#signatureCity').text('Jakarta, ' + formattedSignatureDate);
+
+                    // Update headers
+                    if (data.kriteria && data.kriteria.length >= 3) {
+                        $('#lblC1Print').text(data.kriteria[0] + ' (C1)');
+                        $('#lblC2Print').text(data.kriteria[1] + ' (C2)');
+                        $('#lblC3Print').text(data.kriteria[2] + ' (C3)');
+                    }
+
+                    // Populate Rankings
+                    const tbodyRanking = $('#tableRankingPrint tbody');
+                    tbodyRanking.empty();
+                    data.rankings.forEach((alt, index) => {
+                        tbodyRanking.append(`
+                            <tr>
+                                <td class="font-weight-bold">${index + 1}</td>
+                                <td class="text-left font-weight-bold pl-3">${alt.nama}</td>
+                                <td class="font-weight-bold text-success">${alt.skorAkhir.toFixed(2).replace('.', ',')}</td>
+                            </tr>
+                        `);
+                    });
+
+                    // Populate Scores Detail
+                    const tbodyScores = $('#tableScoresPrint tbody');
+                    tbodyScores.empty();
+                    data.rankings.forEach((alt) => {
+                        tbodyScores.append(`
+                            <tr>
+                                <td class="text-left font-weight-bold pl-3">${alt.nama}</td>
+                                <td>${alt.c1 || '-'}</td>
+                                <td>${alt.c2 || '-'}</td>
+                                <td>${alt.c3 || '-'}</td>
+                                <td class="font-weight-bold text-primary">${alt.skorAkhir.toFixed(2).replace('.', ',')}</td>
+                            </tr>
+                        `);
+                    });
+
+                    // Update Conclusion Text
+                    if (data.rankings.length > 0) {
+                        const terbaik = data.rankings[0];
+                        $('#textKesimpulanPrint').html(
+                            `Berdasarkan hasil kalkulasi model pembobotan Analytical Hierarchy Process (AHP), karyawan dengan nama <strong>${terbaik.nama.toUpperCase()}</strong> dinobatkan sebagai karyawan terbaik dengan perolehan skor tertinggi sebesar <strong>${terbaik.skorAkhir.toFixed(2).replace('.', ',')}</strong>.`
+                        );
+                    }
+                    
+                    // Automatically trigger print dialog
+                    setTimeout(function() {
+                        window.print();
+                    }, 500);
+                } else {
+                    alert('Data perhitungan tidak ditemukan! Silakan lakukan penyimpanan hasil di halaman perhitungan terlebih dahulu.');
+                    window.close();
+                }
+            });
+        </script>
+    </body>
+</html>

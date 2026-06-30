@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+        <meta name="description" content="Halaman Penilaian Alternatif SPK AHP Dharma Nagari" />
+        <meta name="author" content="" />
+
+        <title>SPK AHP Dharma Nagari - Penilaian</title>
+
+        <link
+            href="vendor/fontawesome-free/css/all.min.css"
+            rel="stylesheet"
+            type="text/css"
+        />
+        <link
+            href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+            rel="stylesheet"
+        />
+
+        <link href="css/sb-admin-2.min.css" rel="stylesheet" />
+        <style>
+            .badge-score {
+                font-size: 0.8rem;
+                display: inline-block;
+                margin-right: 5px;
+            }
+            .modal-detail-label {
+                color: #858796;
+                font-weight: 700;
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                margin-bottom: 2px;
+            }
+            .modal-detail-value {
+                font-size: 1.1rem;
+                color: #2e59d9;
+                font-weight: 700;
+            }
+        </style>
+    </head>
+
+    <body id="page-top">
+        <div id="wrapper">
+            <!-- Sidebar -->
+            <ul
+                class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion"
+                id="accordionSidebar"
+            >
+                <a
+                    class="sidebar-brand d-flex align-items-center justify-content-center"
+                    href="index.html"
+                >
+                    <div class="sidebar-brand-icon rotate-n-15">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div class="sidebar-brand-text mx-3">SPK AHP</div>
+                </a>
+
+                <hr class="sidebar-divider my-0" />
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="fas fa-fw fa-tachometer-alt"></i>
+                        <span>Beranda</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider" />
+
+                <div class="sidebar-heading">Menu Utama</div>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="kriteria.html">
+                        <i class="fas fa-fw fa-list-ul"></i>
+                        <span>Kriteria</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="alternatif.html">
+                        <i class="fas fa-fw fa-users"></i>
+                        <span>Alternatif</span></a
+                    >
+                </li>
+
+                <li class="nav-item active">
+                    <a class="nav-link" href="penilaian.html">
+                        <i class="fas fa-fw fa-edit"></i>
+                        <span>Penilaian</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="perhitungan.html">
+                        <i class="fas fa-fw fa-calculator"></i>
+                        <span>Perhitungan Hasil Akhir</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider" />
+
+                <div class="sidebar-heading">Manajemen</div>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="user.html">
+                        <i class="fas fa-fw fa-user-cog"></i>
+                        <span>User</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="jabatan.html">
+                        <i class="fas fa-fw fa-briefcase"></i>
+                        <span>Jabatan</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider d-none d-md-block" />
+
+                <div class="text-center d-none d-md-inline">
+                    <button
+                        class="rounded-circle border-0"
+                        id="sidebarToggle"
+                    ></button>
+                </div>
+            </ul>
+            <!-- End of Sidebar -->
+
+            <div id="content-wrapper" class="d-flex flex-column">
+                <div id="content">
+                    <!-- Topbar -->
+                    <nav
+                        class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow"
+                    >
+                        <button
+                            id="sidebarToggleTop"
+                            class="btn btn-link d-md-none rounded-circle mr-3"
+                        >
+                            <i class="fa fa-bars"></i>
+                        </button>
+
+                        <ul class="navbar-nav ml-auto">
+                            <li class="nav-item dropdown no-arrow">
+                                <a
+                                    class="nav-link dropdown-toggle d-flex align-items-center"
+                                    href="#"
+                                    id="userDropdown"
+                                    role="button"
+                                    data-toggle="dropdown"
+                                    aria-haspopup="true"
+                                    aria-expanded="false"
+                                >
+                                    <div
+                                        class="mr-2 d-none d-lg-flex flex-column text-right"
+                                    >
+                                        <span
+                                            class="text-gray-600 small font-weight-bold"
+                                            >Douglas McGee</span
+                                        >
+                                        <span
+                                            class="text-gray-500 rounded"
+                                            style="
+                                                font-size: 0.75rem;
+                                                margin-top: -2px;
+                                            "
+                                            >Administrator</span
+                                        >
+                                    </div>
+
+                                    <img
+                                        class="img-profile rounded-circle"
+                                        src="img/undraw_profile.svg"
+                                    />
+                                </a>
+                                <div
+                                    class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                    aria-labelledby="userDropdown"
+                                >
+                                    <a class="dropdown-item" href="profile.html">
+                                        <i
+                                            class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"
+                                        ></i>
+                                        Profile
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a
+                                        class="dropdown-item"
+                                        href="#"
+                                        data-toggle="modal"
+                                        data-target="#logoutModal"
+                                    >
+                                        <i
+                                            class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"
+                                        ></i>
+                                        Logout
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- End of Topbar -->
+
+                    <div class="container-fluid">
+                        <!-- Alert Notification Area -->
+                        <div id="alertContainer"></div>
+
+                        <div
+                            class="d-sm-flex align-items-center justify-content-between mb-4"
+                        >
+                            <h1 class="h3 mb-0 text-gray-800">Penilaian</h1>
+                        </div>
+
+                        <!-- Card Tabel Penilaian -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    Daftar Penilaian Alternatif
+                                </h6>
+                                <button
+                                    id="btnResetSemua"
+                                    class="btn btn-outline-danger btn-sm shadow-sm"
+                                    title="Reset semua penilaian ke default"
+                                >
+                                    <i class="fas fa-undo mr-1"></i> Reset Nilai
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table
+                                        class="table table-bordered table-hover"
+                                        width="100%"
+                                        cellspacing="0"
+                                        id="tablePenilaian"
+                                    >
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th style="width: 8%; text-align: center;">No.</th>
+                                                <th>Nama Alternatif</th>
+                                                <th style="width: 40%;">Status & Penilaian</th>
+                                                <th style="width: 20%; text-align: center;">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Data Alternatif Budi -->
+                                            <tr data-id="A1" data-nama="Budi" data-jabatan="Staff IT">
+                                                <td style="text-align: center;" class="font-weight-bold">1</td>
+                                                <td>
+                                                    <div class="font-weight-bold text-primary">Budi</div>
+                                                    <div class="small text-gray-500">Staff IT</div>
+                                                </td>
+                                                <td class="status-col">
+                                                    <!-- Diisi dinamis oleh JS -->
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-primary btn-sm btn-penilaian shadow-sm"
+                                                        data-toggle="modal"
+                                                        data-target="#penilaianModal"
+                                                        data-id="A1"
+                                                        data-nama="Budi"
+                                                        data-jabatan="Staff IT"
+                                                        title="Input Penilaian"
+                                                    >
+                                                        <i class="fas fa-edit mr-1"></i> Penilaian
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <!-- Data Alternatif Ani -->
+                                            <tr data-id="A2" data-nama="Ani" data-jabatan="Staff Keuangan">
+                                                <td style="text-align: center;" class="font-weight-bold">2</td>
+                                                <td>
+                                                    <div class="font-weight-bold text-primary">Ani</div>
+                                                    <div class="small text-gray-500">Staff Keuangan</div>
+                                                </td>
+                                                <td class="status-col">
+                                                    <!-- Diisi dinamis oleh JS -->
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-primary btn-sm btn-penilaian shadow-sm"
+                                                        data-toggle="modal"
+                                                        data-target="#penilaianModal"
+                                                        data-id="A2"
+                                                        data-nama="Ani"
+                                                        data-jabatan="Staff Keuangan"
+                                                        title="Input Penilaian"
+                                                    >
+                                                        <i class="fas fa-edit mr-1"></i> Penilaian
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <!-- Data Alternatif Citra -->
+                                            <tr data-id="A3" data-nama="Citra" data-jabatan="Supervisor">
+                                                <td style="text-align: center;" class="font-weight-bold">3</td>
+                                                <td>
+                                                    <div class="font-weight-bold text-primary">Citra</div>
+                                                    <div class="small text-gray-500">Supervisor</div>
+                                                </td>
+                                                <td class="status-col">
+                                                    <!-- Diisi dinamis oleh JS -->
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-primary btn-sm btn-penilaian shadow-sm"
+                                                        data-toggle="modal"
+                                                        data-target="#penilaianModal"
+                                                        data-id="A3"
+                                                        data-nama="Citra"
+                                                        data-jabatan="Supervisor"
+                                                        title="Input Penilaian"
+                                                    >
+                                                        <i class="fas fa-edit mr-1"></i> Penilaian
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; SPK Dharma Nagari 2026</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <!-- Logout Modal-->
+        <div
+            class="modal fade"
+            id="logoutModal"
+            tabindex="-1"
+            role="dialog"
+            aria-labelledby="exampleModalLabel"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">
+                            Ready to Leave?
+                        </h5>
+                        <button
+                            class="close"
+                            type="button"
+                            data-dismiss="modal"
+                            aria-label="Close"
+                        >
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        Select "Logout" below if you are ready to end your
+                        current session.
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            class="btn btn-secondary"
+                            type="button"
+                            data-dismiss="modal"
+                        >
+                            Cancel
+                        </button>
+                        <a class="btn btn-primary" href="login.html">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Penilaian Alternatif Modal -->
+        <div
+            class="modal fade"
+            id="penilaianModal"
+            tabindex="-1"
+            role="dialog"
+            aria-labelledby="penilaianModalLabel"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title font-weight-bold" id="penilaianModalLabel">
+                            Input Penilaian Alternatif
+                        </h5>
+                        <button
+                            class="close text-white"
+                            type="button"
+                            data-dismiss="modal"
+                            aria-label="Close"
+                        >
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Detail Alternatif: Nama & Jabatan -->
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <div class="modal-detail-label">Nama</div>
+                                <div id="modalNama" class="modal-detail-value">Nama Alternatif</div>
+                            </div>
+                            <div class="col-6 border-left">
+                                <div class="modal-detail-label">Jabatan</div>
+                                <div id="modalJabatan" class="modal-detail-value">Nama Jabatan</div>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <!-- Form Penilaian -->
+                        <h6 class="font-weight-bold text-gray-800 mb-3">Penilaian</h6>
+                        <form id="formPenilaian">
+                            <input type="hidden" id="modalAltId" />
+                            
+                            <!-- Kriteria 1 (C1) -->
+                            <div class="form-group row align-items-center">
+                                <label for="inputC1" class="col-sm-6 col-form-label font-weight-bold">
+                                    Pengalaman Kerja (C1)
+                                </label>
+                                <div class="col-sm-6">
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        id="inputC1"
+                                        min="0"
+                                        max="100"
+                                        placeholder="Skala 0 - 100"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <!-- Kriteria 2 (C2) -->
+                            <div class="form-group row align-items-center">
+                                <label for="inputC2" class="col-sm-6 col-form-label font-weight-bold">
+                                    Pendidikan (C2)
+                                </label>
+                                <div class="col-sm-6">
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        id="inputC2"
+                                        min="0"
+                                        max="100"
+                                        placeholder="Skala 0 - 100"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <!-- Kriteria 3 (C3) -->
+                            <div class="form-group row align-items-center">
+                                <label for="inputC3" class="col-sm-6 col-form-label font-weight-bold">
+                                    Wawancara (C3)
+                                </label>
+                                <div class="col-sm-6">
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        id="inputC3"
+                                        min="0"
+                                        max="100"
+                                        placeholder="Skala 0 - 100"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            class="btn btn-secondary shadow-sm"
+                            type="button"
+                            data-dismiss="modal"
+                        >
+                            Kembali
+                        </button>
+                        <button
+                            class="btn btn-primary shadow-sm"
+                            type="button"
+                            id="btnSimpan"
+                        >
+                            Simpan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="vendor/jquery/jquery.min.js"></script>
+        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+
+        <!-- Logic Javascript untuk Penilaian -->
+        <script>
+            $(document).ready(function() {
+                // Inisialisasi awal tabel status berdasarkan localStorage
+                updateTableStatus();
+
+                // Handler ketika tombol penilaian diklik
+                $('.btn-penilaian').on('click', function() {
+                    const altId = $(this).data('id');
+                    const altNama = $(this).data('nama');
+                    const altJabatan = $(this).data('jabatan');
+
+                    // Set label data alternatif di modal
+                    $('#modalAltId').val(altId);
+                    $('#modalNama').text(altNama);
+                    $('#modalJabatan').text(altJabatan);
+
+                    // Load data lama dari localStorage (jika ada)
+                    const existingData = localStorage.getItem('penilaian_' + altId);
+                    if (existingData) {
+                        const parsedData = JSON.parse(existingData);
+                        $('#inputC1').val(parsedData.c1);
+                        $('#inputC2').val(parsedData.c2);
+                        $('#inputC3').val(parsedData.c3);
+                    } else {
+                        // Reset input jika belum ada penilaian
+                        $('#inputC1').val('');
+                        $('#inputC2').val('');
+                        $('#inputC3').val('');
+                    }
+                });
+
+                // Handler Simpan Penilaian
+                $('#btnSimpan').on('click', function() {
+                    // Validasi form manual
+                    const form = $('#formPenilaian')[0];
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+
+                    const altId = $('#modalAltId').val();
+                    const altNama = $('#modalNama').text();
+                    const c1Val = parseInt($('#inputC1').val());
+                    const c2Val = parseInt($('#inputC2').val());
+                    const c3Val = parseInt($('#inputC3').val());
+
+                    // Cek batasan nilai 0 - 100
+                    if (c1Val < 0 || c1Val > 100 || c2Val < 0 || c2Val > 100 || c3Val < 0 || c3Val > 100) {
+                        alert('Nilai kriteria harus berada dalam rentang 0 sampai 100.');
+                        return;
+                    }
+
+                    // Buat object data penilaian
+                    const penilaianData = {
+                        c1: c1Val,
+                        c2: c2Val,
+                        c3: c3Val,
+                        timestamp: new Date().toISOString()
+                    };
+
+                    // Simpan ke localStorage
+                    localStorage.setItem('penilaian_' + altId, JSON.stringify(penilaianData));
+
+                    // Tutup modal
+                    $('#penilaianModal').modal('hide');
+
+                    // Tampilkan pemberitahuan sukses
+                    tampilkanAlert('success', `Berhasil menyimpan penilaian untuk alternatif <strong>${altNama}</strong>.`);
+
+                    // Perbarui tampilan status tabel
+                    updateTableStatus();
+                });
+
+                // Handler Reset Semua Penilaian
+                $('#btnResetSemua').on('click', function() {
+                    if (confirm('Apakah Anda yakin ingin meriset semua data penilaian?')) {
+                        // Hapus dari localStorage untuk ID alternatif terkait
+                        localStorage.removeItem('penilaian_A1');
+                        localStorage.removeItem('penilaian_A2');
+                        localStorage.removeItem('penilaian_A3');
+
+                        // Perbarui status tabel
+                        updateTableStatus();
+
+                        // Tampilkan pemberitahuan reset sukses
+                        tampilkanAlert('info', 'Semua data penilaian alternatif berhasil diriset ke default.');
+                    }
+                });
+
+                // Fungsi memperbarui status di tabel
+                function updateTableStatus() {
+                    $('#tablePenilaian tbody tr').each(function() {
+                        const row = $(this);
+                        const altId = row.data('id');
+                        const statusCol = row.find('.status-col');
+                        const dataVal = localStorage.getItem('penilaian_' + altId);
+
+                        if (dataVal) {
+                            const parsedData = JSON.parse(dataVal);
+                            statusCol.html(`
+                                <span class="badge badge-success px-2 py-1 mb-1">
+                                    <i class="fas fa-check-circle mr-1"></i> Sudah Dinilai
+                                </span>
+                                <div class="mt-1 d-flex flex-wrap">
+                                    <span class="badge badge-light border text-dark mr-1 mb-1">C1: <strong>${parsedData.c1}</strong></span>
+                                    <span class="badge badge-light border text-dark mr-1 mb-1">C2: <strong>${parsedData.c2}</strong></span>
+                                    <span class="badge badge-light border text-dark mb-1">C3: <strong>${parsedData.c3}</strong></span>
+                                </div>
+                            `);
+                        } else {
+                            statusCol.html(`
+                                <span class="badge badge-warning px-2 py-1 text-dark">
+                                    <i class="fas fa-exclamation-triangle mr-1"></i> Belum Dinilai
+                                </span>
+                                <div class="small text-gray-500 mt-1">Isi nilai kriteria C1, C2, dan C3</div>
+                            `);
+                        }
+                    });
+                }
+
+                // Fungsi menampilkan banner alert yang memukau
+                function tampilkanAlert(type, message) {
+                    const alertHtml = `
+                        <div class="alert alert-${type} alert-dismissible fade show shadow-sm" role="alert">
+                            ${message}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    `;
+                    $('#alertContainer').html(alertHtml);
+
+                    // Auto dismiss alert setelah 4 detik
+                    setTimeout(function() {
+                        $('.alert').alert('close');
+                    }, 4000);
+                }
+            });
+        </script>
+    </body>
+</html>

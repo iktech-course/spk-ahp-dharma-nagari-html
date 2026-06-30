@@ -309,37 +309,59 @@
 
         <script src="js/sb-admin-2.min.js"></script>
 
-        <!-- Dynamic form fill mock script -->
-        <script>
-            $(document).ready(function() {
-                // Mock data store matching index list
-                const mockData = {
+                // Parse query parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const id = urlParams.get('id'); // e.g. 'C1', 'C2', 'C3'
+
+                // Default fallback mock values if not in localStorage yet
+                const defaultMock = {
                     'C1': { kode: 'C1', nama: 'Pengalaman Kerja', bobot: '5' },
                     'C2': { kode: 'C2', nama: 'Pendidikan', bobot: '3' },
                     'C3': { kode: 'C3', nama: 'Wawancara', bobot: '7' }
                 };
 
-                // Parse query parameters
-                const urlParams = new URLSearchParams(window.location.search);
-                const id = urlParams.get('id');
+                // Initialize default values if not present in localStorage
+                if (!localStorage.getItem('kriteria_C1_bobot')) {
+                    localStorage.setItem('kriteria_C1_kode', 'C1');
+                    localStorage.setItem('kriteria_C1_nama', 'Pengalaman Kerja');
+                    localStorage.setItem('kriteria_C1_bobot', '5');
+                }
+                if (!localStorage.getItem('kriteria_C2_bobot')) {
+                    localStorage.setItem('kriteria_C2_kode', 'C2');
+                    localStorage.setItem('kriteria_C2_nama', 'Pendidikan');
+                    localStorage.setItem('kriteria_C2_bobot', '3');
+                }
+                if (!localStorage.getItem('kriteria_C3_bobot')) {
+                    localStorage.setItem('kriteria_C3_kode', 'C3');
+                    localStorage.setItem('kriteria_C3_nama', 'Wawancara');
+                    localStorage.setItem('kriteria_C3_bobot', '7');
+                }
 
-                if (id && mockData[id]) {
+                if (id) {
                     // Update content for edit mode
                     $('#formTitle').text('Edit Kriteria');
                     $('#pageTitle').text('Edit Kriteria');
-                    $('#kodeKriteria').val(mockData[id].kode);
-                    $('#namaKriteria').val(mockData[id].nama);
-                    $('#bobotKriteria').val(mockData[id].bobot);
+                    $('#kodeKriteria').val(id);
+                    $('#namaKriteria').val(localStorage.getItem('kriteria_' + id + '_nama'));
+                    $('#bobotKriteria').val(localStorage.getItem('kriteria_' + id + '_bobot'));
                 } else {
                     // Update content for add mode
                     $('#formTitle').text('Tambah Kriteria');
                     $('#pageTitle').text('Tambah Kriteria');
                 }
 
-                // Handle form submission redirect
+                // Handle form submission redirect and save to localStorage
                 $('#kriteriaForm').on('submit', function(e) {
                     e.preventDefault();
-                    alert('Data berhasil disimpan! (Kembali ke halaman Kriteria)');
+                    const kode = $('#kodeKriteria').val();
+                    const nama = $('#namaKriteria').val();
+                    const bobot = $('#bobotKriteria').val();
+                    
+                    localStorage.setItem('kriteria_' + kode + '_kode', kode);
+                    localStorage.setItem('kriteria_' + kode + '_nama', nama);
+                    localStorage.setItem('kriteria_' + kode + '_bobot', bobot);
+                    
+                    alert('Data kriteria berhasil disimpan!');
                     window.location.href = 'kriteria.html';
                 });
             });

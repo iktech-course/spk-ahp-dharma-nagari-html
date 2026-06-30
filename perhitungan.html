@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+        <meta name="description" content="Halaman Perhitungan Hasil Akhir SPK AHP Dharma Nagari" />
+        <meta name="author" content="" />
+
+        <title>SPK AHP Dharma Nagari - Perhitungan Hasil Akhir</title>
+
+        <link
+            href="vendor/fontawesome-free/css/all.min.css"
+            rel="stylesheet"
+            type="text/css"
+        />
+        <link
+            href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+            rel="stylesheet"
+        />
+
+        <link href="css/sb-admin-2.min.css" rel="stylesheet" />
+        <style>
+            .highlight-weight {
+                background-color: rgba(78, 115, 223, 0.05);
+                font-weight: bold;
+                color: #4e73df;
+            }
+            .highlight-weight-green {
+                background-color: rgba(28, 200, 138, 0.1);
+                font-weight: 700;
+                color: #1cc88a;
+                border-left: 3px solid #1cc88a !important;
+            }
+            .matrix-input-group {
+                background: #f8f9fc;
+                border-radius: 5px;
+                padding: 15px;
+                border: 1px dashed #dddfeb;
+            }
+            .badge-rank {
+                font-size: 0.95rem;
+                padding: 6px 12px;
+                border-radius: 50px;
+            }
+            .rank-1 {
+                background-color: #ffd700;
+                color: #000;
+                font-weight: bold;
+                box-shadow: 0 2px 5px rgba(255, 215, 0, 0.3);
+            }
+            .rank-2 {
+                background-color: #c0c0c0;
+                color: #000;
+                font-weight: bold;
+            }
+            .rank-3 {
+                background-color: #cd7f32;
+                color: #fff;
+                font-weight: bold;
+            }
+            .rank-other {
+                background-color: #eaecf4;
+                color: #5a5c69;
+            }
+            .source-card {
+                cursor: pointer;
+                transition: all 0.25s ease;
+                border: 2px solid transparent;
+            }
+            .source-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            }
+            .source-card.active {
+                border-color: #4e73df;
+                background-color: rgba(78, 115, 223, 0.02);
+            }
+            .source-card.active .text-primary-active {
+                color: #4e73df !important;
+            }
+            
+            /* Print Stylesheet */
+            @media print {
+                #accordionSidebar,
+                nav.topbar,
+                .d-sm-flex.align-items-center,
+                .matrix-input-group,
+                .btn-action-container,
+                .card-header .btn,
+                .source-selection-row,
+                .scroll-to-top,
+                .modal {
+                    display: none !important;
+                }
+                #content-wrapper {
+                    margin-left: 0 !important;
+                    padding: 0 !important;
+                }
+                .container-fluid {
+                    width: 100% !important;
+                    padding: 0 !important;
+                }
+                .card {
+                    border: none !important;
+                    box-shadow: none !important;
+                    margin-bottom: 25px !important;
+                    page-break-inside: avoid;
+                }
+                .card-header {
+                    background-color: transparent !important;
+                    border-bottom: 2px solid #333 !important;
+                    padding-left: 0 !important;
+                }
+                .card-body {
+                    padding: 10px 0 !important;
+                }
+                body {
+                    background-color: #fff !important;
+                    color: #000 !important;
+                }
+                table {
+                    border-collapse: collapse !important;
+                    width: 100% !important;
+                }
+                th, td {
+                    border: 1px solid #000 !important;
+                    padding: 6px !important;
+                }
+                .highlight-weight-green {
+                    background-color: transparent !important;
+                    color: #000 !important;
+                    font-weight: bold !important;
+                    border-left: 1px solid #000 !important;
+                }
+                .badge {
+                    border: 1px solid #000 !important;
+                    color: #000 !important;
+                    background: transparent !important;
+                }
+            }
+        </style>
+    </head>
+
+    <body id="page-top">
+        <div id="wrapper">
+            <!-- Sidebar -->
+            <ul
+                class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion"
+                id="accordionSidebar"
+            >
+                <a
+                    class="sidebar-brand d-flex align-items-center justify-content-center"
+                    href="index.html"
+                >
+                    <div class="sidebar-brand-icon rotate-n-15">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div class="sidebar-brand-text mx-3">SPK AHP</div>
+                </a>
+
+                <hr class="sidebar-divider my-0" />
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="fas fa-fw fa-tachometer-alt"></i>
+                        <span>Beranda</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider" />
+
+                <div class="sidebar-heading">Menu Utama</div>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="kriteria.html">
+                        <i class="fas fa-fw fa-list-ul"></i>
+                        <span>Kriteria</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="alternatif.html">
+                        <i class="fas fa-fw fa-users"></i>
+                        <span>Alternatif</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="penilaian.html">
+                        <i class="fas fa-fw fa-edit"></i>
+                        <span>Penilaian</span></a
+                    >
+                </li>
+
+                <li class="nav-item active">
+                    <a class="nav-link" href="perhitungan.html">
+                        <i class="fas fa-fw fa-calculator"></i>
+                        <span>Perhitungan Hasil Akhir</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider" />
+
+                <div class="sidebar-heading">Manajemen</div>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="user.html">
+                        <i class="fas fa-fw fa-user-cog"></i>
+                        <span>User</span></a
+                    >
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="jabatan.html">
+                        <i class="fas fa-fw fa-briefcase"></i>
+                        <span>Jabatan</span></a
+                    >
+                </li>
+
+                <hr class="sidebar-divider d-none d-md-block" />
+
+                <div class="text-center d-none d-md-inline">
+                    <button
+                        class="rounded-circle border-0"
+                        id="sidebarToggle"
+                    ></button>
+                </div>
+            </ul>
+            <!-- End of Sidebar -->
+
+            <div id="content-wrapper" class="d-flex flex-column">
+                <div id="content">
+                    <!-- Topbar -->
+                    <nav
+                        class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow"
+                    >
+                        <button
+                            id="sidebarToggleTop"
+                            class="btn btn-link d-md-none rounded-circle mr-3"
+                        >
+                            <i class="fa fa-bars"></i>
+                        </button>
+
+                        <ul class="navbar-nav ml-auto">
+                            <li class="nav-item dropdown no-arrow">
+                                <a
+                                    class="nav-link dropdown-toggle d-flex align-items-center"
+                                    href="#"
+                                    id="userDropdown"
+                                    role="button"
+                                    data-toggle="dropdown"
+                                    aria-haspopup="true"
+                                    aria-expanded="false"
+                                >
+                                    <div
+                                        class="mr-2 d-none d-lg-flex flex-column text-right"
+                                    >
+                                        <span
+                                            class="text-gray-600 small font-weight-bold"
+                                            >Douglas McGee</span
+                                        >
+                                        <span
+                                            class="text-gray-500 rounded"
+                                            style="
+                                                font-size: 0.75rem;
+                                                margin-top: -2px;
+                                            "
+                                            >Administrator</span
+                                        >
+                                    </div>
+
+                                    <img
+                                        class="img-profile rounded-circle"
+                                        src="img/undraw_profile.svg"
+                                    />
+                                </a>
+                                <div
+                                    class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                    aria-labelledby="userDropdown"
+                                >
+                                    <a class="dropdown-item" href="profile.html">
+                                        <i
+                                            class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"
+                                        ></i>
+                                        Profile
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a
+                                        class="dropdown-item"
+                                        href="#"
+                                        data-toggle="modal"
+                                        data-target="#logoutModal"
+                                    >
+                                        <i
+                                            class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"
+                                        ></i>
+                                        Logout
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- End of Topbar -->
+
+                    <div class="container-fluid">
+                        <!-- Alert Notification Area -->
+                        <div id="alertContainer"></div>
+
+                        <div
+                            class="d-sm-flex align-items-center justify-content-between mb-4"
+                        >
+                            <h1 class="h3 mb-0 text-gray-800">Proses Perhitungan AHP</h1>
+                            <div class="btn-action-container">
+                                <button
+                                    id="btnCetak"
+                                    class="btn btn-info btn-sm shadow-sm mr-2"
+                                >
+                                    <i class="fas fa-print fa-sm text-white-50 mr-1"></i> Cetak Laporan
+                                </button>
+                                <button
+                                    id="btnSimpanHasil"
+                                    class="btn btn-primary btn-sm shadow-sm"
+                                >
+                                    <i class="fas fa-save fa-sm text-white-50 mr-1"></i> Simpan Hasil
+                                </button>
+                            </div>
+                        </div>
+
+
+
+                        <!-- Card Parameter & Perbandingan Kriteria -->
+                        <div class="card shadow mb-4" id="sectionParameter">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    <i class="fas fa-list-ul mr-1"></i> Bobot Kriteria yang Ditetapkan (Input Kriteria)
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-4 mb-3 mb-lg-0">
+                                        <div class="card border-left-primary shadow h-100 py-2">
+                                            <div class="card-body">
+                                                <div class="row no-gutters align-items-center">
+                                                    <div class="col mr-2">
+                                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1" id="lblWeightC1">
+                                                            C1 - Kriteria
+                                                        </div>
+                                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="valWeightC1">
+                                                            -
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-auto">
+                                                        <i class="fas fa-star fa-2x text-gray-300"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 mb-3 mb-lg-0">
+                                        <div class="card border-left-success shadow h-100 py-2">
+                                            <div class="card-body">
+                                                <div class="row no-gutters align-items-center">
+                                                    <div class="col mr-2">
+                                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1" id="lblWeightC2">
+                                                            C2 - Kriteria
+                                                        </div>
+                                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="valWeightC2">
+                                                            -
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-auto">
+                                                        <i class="fas fa-star fa-2x text-gray-300"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="card border-left-info shadow h-100 py-2">
+                                            <div class="card-body">
+                                                <div class="row no-gutters align-items-center">
+                                                    <div class="col mr-2">
+                                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1" id="lblWeightC3">
+                                                            C3 - Kriteria
+                                                        </div>
+                                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="valWeightC3">
+                                                            -
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-auto">
+                                                        <i class="fas fa-star fa-2x text-gray-300"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 small text-gray-500 font-italic text-center">
+                                    *Nilai bobot di atas diperoleh secara otomatis dari konfigurasi di halaman <a href="kriteria.html" class="font-weight-bold text-primary">Kriteria</a>. Matriks perbandingan kriteria dihitung menggunakan rasio dari bobot-bobot tersebut.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Column 1: Matriks Perbandingan Berpasangan -->
+                            <div class="col-xl-6 mb-4">
+                                <div class="card shadow h-100">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">1. Matriks Perbandingan Berpasangan</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered text-center" id="tableMatrix" width="100%" cellspacing="0">
+                                                <thead class="thead-light">
+                                                    <tr>
+                                                        <th>Kriteria</th>
+                                                        <th class="col-c1">C1</th>
+                                                        <th class="col-c2">C2</th>
+                                                        <th class="col-c3">C3</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="font-weight-bold text-primary cell-r1-name text-left">C1</td>
+                                                        <td id="m00">1.00</td>
+                                                        <td id="m01">0.33</td>
+                                                        <td id="m02">0.50</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="font-weight-bold text-primary cell-r2-name text-left">C2</td>
+                                                        <td id="m10">3.00</td>
+                                                        <td id="m11">1.00</td>
+                                                        <td id="m12">2.00</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="font-weight-bold text-primary cell-r3-name text-left">C3</td>
+                                                        <td id="m20">2.00</td>
+                                                        <td id="m21">0.50</td>
+                                                        <td id="m22">1.00</td>
+                                                    </tr>
+                                                </tbody>
+                                                <tfoot class="bg-light font-weight-bold">
+                                                    <tr class="text-dark">
+                                                        <td class="text-left">Jumlah Nilai</td>
+                                                        <td id="colSum0" class="text-primary font-weight-bold">6.00</td>
+                                                        <td id="colSum1" class="text-primary font-weight-bold">1.83</td>
+                                                        <td id="colSum2" class="text-primary font-weight-bold">3.50</td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Column 2: Normalisasi dan Bobot Eigenvector -->
+                            <div class="col-xl-6 mb-4">
+                                <div class="card shadow h-100">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">2. Normalisasi Dan Bobot Eigenvector</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered text-center" id="tableNormalisasi" width="100%" cellspacing="0">
+                                                <thead class="thead-light">
+                                                    <tr>
+                                                        <th>Kriteria</th>
+                                                        <th class="col-c1">C1</th>
+                                                        <th class="col-c2">C2</th>
+                                                        <th class="col-c3">C3</th>
+                                                        <th class="highlight-weight-green">Bobot Prioritas</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="font-weight-bold text-primary cell-r1-name text-left">C1</td>
+                                                        <td id="n00">0.167</td>
+                                                        <td id="n01">0.180</td>
+                                                        <td id="n02">0.143</td>
+                                                        <td id="w0" class="highlight-weight-green">0.163</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="font-weight-bold text-primary cell-r2-name text-left">C2</td>
+                                                        <td id="n10">0.500</td>
+                                                        <td id="n11">0.546</td>
+                                                        <td id="n12">0.571</td>
+                                                        <td id="w1" class="highlight-weight-green">0.539</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="font-weight-bold text-primary cell-r3-name text-left">C3</td>
+                                                        <td id="n20">0.333</td>
+                                                        <td id="n21">0.273</td>
+                                                        <td id="n22">0.286</td>
+                                                        <td id="w2" class="highlight-weight-green">0.297</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Uji Konsistensi -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">3. Uji Konsistensi / Validasi CR</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <table class="table table-bordered table-hover">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="font-weight-bold text-gray-800" style="width: 50%;">Lambda Max</td>
+                                                    <td id="valLambdaMax" class="font-weight-bold">3.00759173</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="font-weight-bold text-gray-800">CI (n = 3)</td>
+                                                    <td id="valCI" class="font-weight-bold">0.00379586</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="font-weight-bold text-gray-800">CR*</td>
+                                                    <td id="valCR" class="font-weight-bold">0.00654459</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="font-weight-bold text-gray-800">Status</td>
+                                                    <td>
+                                                        <span id="badgeStatus" class="badge badge-success px-3 py-1 font-weight-bold">KONSISTEN</span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-6 d-flex flex-column justify-content-center">
+                                        <div class="alert alert-info border-left-info shadow-sm py-3 mb-0" id="infoConsistency">
+                                            <h6 class="font-weight-bold text-info"><i class="fas fa-info-circle mr-1"></i> Informasi Konsistensi</h6>
+                                            <p class="small mb-0">Berdasarkan teori Thomas L. Saaty, matriks perbandingan dinyatakan <strong>KONSISTEN</strong> apabila nilai Consistency Ratio (CR) kurang dari atau sama dengan <strong>0.1 (10%)</strong>.</p>
+                                            <div class="small mt-2 font-italic text-gray-600">Nilai indeks acak (IR) untuk n = 3 adalah 0.58.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Kalkulasi AHP Terhadap Alternatif -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">4. Kalkulasi AHP Terhadap Alternatif</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" id="tableKalkulasi" width="100%" cellspacing="0">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Nama Alternatif</th>
+                                                <th class="col-c1">C1</th>
+                                                <th class="col-c2">C2</th>
+                                                <th class="col-c3">C3</th>
+                                                <th class="highlight-weight">Skor Akhir</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Diisi dinamis -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Kesimpulan dan Hasil Perangkingan -->
+                        <div class="card shadow mb-4" id="sectionKesimpulan">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">5. Hasil Perangkingan & Kesimpulan</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive mb-4">
+                                    <table class="table table-bordered table-hover" id="tableRanking" width="100%" cellspacing="0">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th style="width: 15%; text-align: center;">Rank</th>
+                                                <th>Nama Alternatif</th>
+                                                <th style="width: 25%; text-align: center;">Skor Akhir</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Diisi dinamis -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="alert alert-success border-left-success shadow-sm py-4 mb-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="mr-3 text-center">
+                                            <div class="icon-circle bg-success text-white" style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-trophy fa-lg"></i>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-weight-bold text-success mb-1">Kesimpulan Akhir</h5>
+                                            <p class="mb-0 text-gray-800" id="textKesimpulan" style="font-size: 1.05rem;">
+                                                Loading kesimpulan...
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; SPK Dharma Nagari 2026</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <!-- Logout Modal-->
+        <div
+            class="modal fade"
+            id="logoutModal"
+            tabindex="-1"
+            role="dialog"
+            aria-labelledby="exampleModalLabel"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">
+                            Ready to Leave?
+                        </h5>
+                        <button
+                            class="close"
+                            type="button"
+                            data-dismiss="modal"
+                            aria-label="Close"
+                        >
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        Select "Logout" below if you are ready to end your
+                        current session.
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            class="btn btn-secondary"
+                            type="button"
+                            data-dismiss="modal"
+                        >
+                            Batal
+                        </button>
+                        <a class="btn btn-primary" href="login.html">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="vendor/jquery/jquery.min.js"></script>
+        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+        <script src="js/sb-admin-2.min.js"></script>
+
+        <!-- AHP Processing Logic Script -->
+        <script>
+            let kriteriaNames = ['Pengalaman Kerja', 'Pendidikan', 'Wawancara'];
+            let kriteriaWeights = [5, 3, 7];
+            let alternatifData = [];
+            
+            // Load alternatives and criteria names from manual placeholders
+            function loadData() {
+                kriteriaNames = ['Pengalaman Kerja', 'Pendidikan', 'Wawancara'];
+                kriteriaWeights = [5, 3, 7];
+                
+                // Display the weights in the card info
+                $('#lblWeightC1').html(`${kriteriaNames[0]} <span class="badge badge-primary ml-1">C1</span>`);
+                $('#valWeightC1').text(kriteriaWeights[0]);
+                $('#lblWeightC2').html(`${kriteriaNames[1]} <span class="badge badge-success ml-1">C2</span>`);
+                $('#valWeightC2').text(kriteriaWeights[1]);
+                $('#lblWeightC3').html(`${kriteriaNames[2]} <span class="badge badge-info ml-1">C3</span>`);
+                $('#valWeightC3').text(kriteriaWeights[2]);
+                
+                // Hardcoded placeholder data matching the active kriteria in system
+                alternatifData = [
+                    { id: 'A1', nama: 'Budi', c1: 80, c2: 90, c3: 75 },
+                    { id: 'A2', nama: 'Ani', c1: 85, c2: 80, c3: 90 },
+                    { id: 'A3', nama: 'Citra', c1: 78, c2: 85, c3: 88 }
+                ];
+                
+                // Clear any dynamic alert banners
+                $('#alertContainer').empty();
+                
+                // Update table headers
+                $('.col-c1').text(kriteriaNames[0] + ' (C1)');
+                $('.col-c2').text(kriteriaNames[1] + ' (C2)');
+                $('.col-c3').text(kriteriaNames[2] + ' (C3)');
+                
+                $('.cell-r1-name').text(kriteriaNames[0]);
+                $('.cell-r2-name').text(kriteriaNames[1]);
+                $('.cell-r3-name').text(kriteriaNames[2]);
+                
+                hitungAHP();
+            }
+            
+            // Primary AHP Math
+            function hitungAHP() {
+                // Calculate comparison matrix elements based on criteria weights:
+                // matrix[i][j] = weight[i] / weight[j] (rounded to 2 decimal places to match calculator division exactly)
+                const val12 = parseFloat((kriteriaWeights[0] / kriteriaWeights[1]).toFixed(2));
+                const val13 = parseFloat((kriteriaWeights[0] / kriteriaWeights[2]).toFixed(2));
+                const val23 = parseFloat((kriteriaWeights[1] / kriteriaWeights[2]).toFixed(2));
+                
+                // Build Comparison Matrix with 2-decimal rounded reciprocals
+                const matrix = [
+                    [1.0, val12, val13],
+                    [parseFloat((1.0/val12).toFixed(2)), 1.0, val23],
+                    [parseFloat((1.0/val13).toFixed(2)), parseFloat((1.0/val23).toFixed(2)), 1.0]
+                ];
+                
+                // Display comparison matrix in table cells (formatted to 2 decimals)
+                $('#m00').text(matrix[0][0].toFixed(2));
+                $('#m01').text(matrix[0][1].toFixed(2).replace('.', ','));
+                $('#m02').text(matrix[0][2].toFixed(2).replace('.', ','));
+                
+                $('#m10').text(matrix[1][0].toFixed(2).replace('.', ','));
+                $('#m11').text(matrix[1][1].toFixed(2));
+                $('#m12').text(matrix[1][2].toFixed(2).replace('.', ','));
+                
+                $('#m20').text(matrix[2][0].toFixed(2).replace('.', ','));
+                $('#m21').text(matrix[2][1].toFixed(2).replace('.', ','));
+                $('#m22').text(matrix[2][2].toFixed(2));
+                
+                // Calculate Column Sums of the rounded matrix values
+                const colSums = [
+                    matrix[0][0] + matrix[1][0] + matrix[2][0],
+                    matrix[0][1] + matrix[1][1] + matrix[2][1],
+                    matrix[0][2] + matrix[1][2] + matrix[2][2]
+                ];
+                
+                // Format column sums to 2 decimals
+                $('#colSum0').text(colSums[0].toFixed(2).replace('.', ','));
+                $('#colSum1').text(colSums[1].toFixed(2).replace('.', ','));
+                $('#colSum2').text(colSums[2].toFixed(2).replace('.', ','));
+                
+                // 3. Normalize Matrix (divide each cell by the sum of its column)
+                const normMatrix = [
+                    [matrix[0][0] / colSums[0], matrix[0][1] / colSums[1], matrix[0][2] / colSums[2]],
+                    [matrix[1][0] / colSums[0], matrix[1][1] / colSums[1], matrix[1][2] / colSums[2]],
+                    [matrix[2][0] / colSums[0], matrix[2][1] / colSums[1], matrix[2][2] / colSums[2]]
+                ];
+                
+                // Display normalized matrix cells (formatted to 3 decimals)
+                $('#n00').text(normMatrix[0][0].toFixed(3).replace('.', ','));
+                $('#n01').text(normMatrix[0][1].toFixed(3).replace('.', ','));
+                $('#n02').text(normMatrix[0][2].toFixed(3).replace('.', ','));
+                
+                $('#n10').text(normMatrix[1][0].toFixed(3).replace('.', ','));
+                $('#n11').text(normMatrix[1][1].toFixed(3).replace('.', ','));
+                $('#n12').text(normMatrix[1][2].toFixed(3).replace('.', ','));
+                
+                $('#n20').text(normMatrix[2][0].toFixed(3).replace('.', ','));
+                $('#n21').text(normMatrix[2][1].toFixed(3).replace('.', ','));
+                $('#n22').text(normMatrix[2][2].toFixed(3).replace('.', ','));
+                
+                // Calculate Priority Weights (Average of each row)
+                const weights = [
+                    (normMatrix[0][0] + normMatrix[0][1] + normMatrix[0][2]) / 3,
+                    (normMatrix[1][0] + normMatrix[1][1] + normMatrix[1][2]) / 3,
+                    (normMatrix[2][0] + normMatrix[2][1] + normMatrix[2][2]) / 3
+                ];
+                
+                // 4. Consistency Validation
+                const lambdaMax = (colSums[0] * weights[0]) + (colSums[1] * weights[1]) + (colSums[2] * weights[2]);
+                const n = 3;
+                const ci = (lambdaMax - n) / (n - 1);
+                const ir = 0.58;
+                const cr = ci / ir;
+                
+                // Display weights and consistency parameters
+                $('#w0').text(weights[0].toFixed(3).replace('.', ','));
+                $('#w1').text(weights[1].toFixed(3).replace('.', ','));
+                $('#w2').text(weights[2].toFixed(3).replace('.', ','));
+                
+                $('#valLambdaMax').text(lambdaMax.toFixed(8).replace('.', ','));
+                $('#valCI').text(ci.toFixed(8).replace('.', ','));
+                $('#valCR').text(cr.toFixed(8).replace('.', ','));
+                
+                const isConsistent = cr < 0.1;
+                const badge = $('#badgeStatus');
+                const infoText = $('#infoConsistency');
+                
+                if (isConsistent) {
+                    badge.text('KONSISTEN').removeClass('badge-danger').addClass('badge-success');
+                    infoText.removeClass('alert-danger border-left-danger').addClass('alert-info border-left-info');
+                } else {
+                    badge.text('TIDAK KONSISTEN').removeClass('badge-success').addClass('badge-danger');
+                    infoText.removeClass('alert-info border-left-info').addClass('alert-danger border-left-danger');
+                }
+                
+                const calculatedAlts = alternatifData.map(alt => {
+                    const skorAkhir = (alt.c1 * weights[0]) + (alt.c2 * weights[1]) + (alt.c3 * weights[2]);
+                    return {
+                        ...alt,
+                        skorC1: alt.c1,
+                        skorC2: alt.c2,
+                        skorC3: alt.c3,
+                        skorAkhir: skorAkhir
+                    };
+                });
+                
+                const tbodyKalkulasi = $('#tableKalkulasi tbody');
+                tbodyKalkulasi.empty();
+                calculatedAlts.forEach(alt => {
+                    tbodyKalkulasi.append(`
+                        <tr>
+                            <td class="font-weight-bold text-primary">${alt.nama}</td>
+                            <td>${alt.skorC1}</td>
+                            <td>${alt.skorC2}</td>
+                            <td>${alt.skorC3}</td>
+                            <td class="highlight-weight text-primary font-weight-bold">${alt.skorAkhir.toFixed(2).replace('.', ',')}</td>
+                        </tr>
+                    `);
+                });
+                
+                const rankedAlts = [...calculatedAlts].sort((a, b) => b.skorAkhir - a.skorAkhir);
+                
+                // Populate Table Perangkingan
+                const tbodyRanking = $('#tableRanking tbody');
+                tbodyRanking.empty();
+                rankedAlts.forEach((alt, index) => {
+                    const rank = index + 1;
+                    
+                    tbodyRanking.append(`
+                        <tr>
+                            <td style="text-align: center;" class="font-weight-bold text-gray-800">${rank}</td>
+                            <td class="font-weight-bold text-gray-800">${alt.nama}</td>
+                            <td style="text-align: center;" class="font-weight-bold text-success">${alt.skorAkhir.toFixed(2).replace('.', ',')}</td>
+                        </tr>
+                    `);
+                });
+                
+                if (rankedAlts.length > 0) {
+                    const terbaik = rankedAlts[0];
+                    $('#textKesimpulan').html(
+                        `Hasil Dari Perhitungan Tersebut Dapat Disimpulkan bahwa Karyawan Terbaik Yaitu <strong>${terbaik.nama.toUpperCase()}</strong> Dengan Skor <strong>${terbaik.skorAkhir.toFixed(2).replace('.', ',')}</strong>.`
+                    );
+                }
+            }
+            
+            function tampilkanAlert(type, message) {
+                const alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show shadow-sm" role="alert">
+                        ${message}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                `;
+                $('#alertContainer').html(alertHtml);
+            }
+            
+            // Function to save current calculation to localStorage
+            function simpanPerhitunganKeStorage(showAlert) {
+                const val12 = parseFloat((kriteriaWeights[0] / kriteriaWeights[1]).toFixed(2));
+                const val13 = parseFloat((kriteriaWeights[0] / kriteriaWeights[2]).toFixed(2));
+                const val23 = parseFloat((kriteriaWeights[1] / kriteriaWeights[2]).toFixed(2));
+                
+                const matrix = [
+                    [1.0, val12, val13],
+                    [parseFloat((1.0/val12).toFixed(2)), 1.0, val23],
+                    [parseFloat((1.0/val13).toFixed(2)), parseFloat((1.0/val23).toFixed(2)), 1.0]
+                ];
+
+                const colSums = [
+                    matrix[0][0] + matrix[1][0] + matrix[2][0],
+                    matrix[0][1] + matrix[1][1] + matrix[2][1],
+                    matrix[0][2] + matrix[1][2] + matrix[2][2]
+                ];
+                
+                const normMatrix = [
+                    [matrix[0][0] / colSums[0], matrix[0][1] / colSums[1], matrix[0][2] / colSums[2]],
+                    [matrix[1][0] / colSums[0], matrix[1][1] / colSums[1], matrix[1][2] / colSums[2]],
+                    [matrix[2][0] / colSums[0], matrix[2][1] / colSums[1], matrix[2][2] / colSums[2]]
+                ];
+                
+                const weights = [
+                    (normMatrix[0][0] + normMatrix[0][1] + normMatrix[0][2]) / 3,
+                    (normMatrix[1][0] + normMatrix[1][1] + normMatrix[1][2]) / 3,
+                    (normMatrix[2][0] + normMatrix[2][1] + normMatrix[2][2]) / 3
+                ];
+                
+                const calculatedAlts = alternatifData.map(alt => {
+                    const skorAkhir = (alt.c1 * weights[0]) + (alt.c2 * weights[1]) + (alt.c3 * weights[2]);
+                    return {
+                        id: alt.id,
+                        nama: alt.nama,
+                        c1: alt.c1,
+                        c2: alt.c2,
+                        c3: alt.c3,
+                        skorAkhir: skorAkhir
+                    };
+                });
+                
+                const rankedAlts = [...calculatedAlts].sort((a, b) => b.skorAkhir - a.skorAkhir);
+                
+                const resultBundle = {
+                    timestamp: new Date().toISOString(),
+                    kriteria: kriteriaNames,
+                    weights: weights,
+                    rankings: rankedAlts
+                };
+                
+                localStorage.setItem('ahp_hasil_akhir', JSON.stringify(resultBundle));
+                
+                if (showAlert) {
+                    $('html, body').animate({ scrollTop: 0 }, 'slow');
+                    tampilkanAlert('success', `
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle mr-2 fa-lg"></i>
+                            <div>
+                                <strong>Perhitungan Berhasil Disimpan!</strong><br>
+                                Hasil perangkingan AHP (${rankedAlts[0].nama} sebagai peringkat pertama) telah disimpan.
+                            </div>
+                        </div>
+                    `);
+                }
+            }
+
+            $('#btnSimpanHasil').on('click', function() {
+                simpanPerhitunganKeStorage(true);
+            });
+            
+            // Print action (redirects to cetak.html page layout)
+            $('#btnCetak').on('click', function() {
+                // Save first to ensure the printed page has the latest data
+                simpanPerhitunganKeStorage(false);
+                // Open formal report in new tab
+                window.open('cetak.html', '_blank');
+            });
+            
+            $(document).ready(function() {
+                loadData();
+            });
+        </script>
+    </body>
+</html>
